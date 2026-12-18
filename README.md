@@ -28,5 +28,5 @@ Every rental card links to that rental's **existing** booking page on magicalmou
 
 - Sugar Shack, the RV slip and tent site cards, the homesite gallery captions, and the community photo gallery are additions beyond the PDF. They use the photos the client supplied, and the extra stays keep their booking pages reachable.
 - Sugar Shack description: "A sweet, pastel candy-trimmed cabin with a sunny porch." This line was written for the build; the client should approve or replace it.
-- The homesite photos were matched to Creek #1, Creek #2, Upper #1 and Upper #2 by comparing them with the earlier labeled photos. Please confirm each one is correct. The RV slip card uses the Creek Site #1 photo.
+- Client approved the homesite names and photos, and the Creek Site #1 photo on the RV slip card. For the MidKnight Bus, the client chose the purple photo for the front view and the black photos for the side view.
 - The tour form's recipient email.
