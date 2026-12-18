@@ -353,7 +353,28 @@ h1 em, h2 em, h3 em { font-style: italic; }
 }
 .step h3 { font-size: 1.45rem; }
 .step p { color: var(--muted); margin: 0; }
-@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+/* Phones: one card with a connected 1-2-3 timeline, then full-width buttons */
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: 1fr; gap: 0; margin: 1.75rem 0 1.25rem; padding: 1.75rem 1.4rem;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .step { background: none; padding: 0 0 1.9rem 3.75rem; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { position: absolute; left: 0; top: 0; z-index: 1; width: 2.5rem; height: 2.5rem; margin: 0; }
+  .step:not(:last-child)::after {
+    content: ""; position: absolute; left: calc(1.25rem - 1px); top: 2.5rem; bottom: 0;
+    width: 2px; background: var(--gold);
+  }
+  .step h3 { font-size: 1.35rem; line-height: 1.25; margin: .35rem 0 .35rem; }
+  .steps + .btn-row { flex-direction: column; gap: .75rem; }
+  .steps + .btn-row .btn { width: 100%; min-width: 0 !important; }
+  .steps + .btn-row .phone-link {
+    display: block; width: 100%; padding: .9rem 1rem; text-align: center; text-decoration: none;
+    border: 1px solid var(--forest); border-radius: var(--radius);
+  }
+  .steps + .btn-row .phone-link::before { content: "Call "; }
+}
 .phone-link { font-weight: 700; font-size: 1.15rem; color: var(--forest); text-decoration: none; align-self: center; }
 .phone-link:hover { text-decoration: underline; }
 
@@ -434,7 +455,11 @@ h1 em, h2 em, h3 em { font-style: italic; }
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-size: .85rem; color: rgba(255,255,255,.6);
 }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid > div:first-child { text-align: center; }
+  .footer-grid > div:first-child p { margin-inline: auto; }
+}
 
 /* ---------- Lightbox ---------- */
 .lightbox {
@@ -460,28 +485,34 @@ h1 em, h2 em, h3 em { font-style: italic; }
 .reveal.is-visible { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
 
-/* ---------- Phones: show whole photos, at a comfortable size ----------
-   Desktop crops photos to fill their frames. On small screens that looks
-   zoomed in, so photos are shown uncropped with a capped height. */
+/* ---------- Phones: full-width photos with the subject in view ----------
+   Desktop crops photos to wide frames, which looks zoomed in on phones.
+   Here photos fill the card width at close to their natural shape. */
 @media (max-width: 760px) {
   .path__img, .card__img, .option__img, .feature-split__img, .intro-hero__img {
     aspect-ratio: auto; min-height: 0; background: var(--linen);
   }
   .path__img img, .card__img img, .option__img img, .feature-split__img img,
   .intro-hero__img img, .feature-tile img {
-    position: static; width: 100%; height: auto; max-height: 270px;
-    aspect-ratio: auto; object-fit: contain;
+    position: static; width: 100%; height: auto; max-height: 400px;
+    aspect-ratio: auto; object-fit: cover;
   }
-  .feature-tile img { background: var(--linen); }
-  .photo-pair { align-items: center; }
-  .photo-pair img { aspect-ratio: auto; height: auto; }
+  .feature-tile img { max-height: 260px; }
+  /* Keep whole buildings in view (overrides the desktop inline positions) */
+  img[src*="alices-white-bunny"] { object-position: center 2% !important; }
+  img[src*="alices-queen"] { object-position: center 12% !important; }
+  img[src*="snow-white"] { object-position: center 25% !important; }
+  .photo-pair img { aspect-ratio: 4 / 5; height: auto; }
   .site button { background: var(--linen); }
-  .site img { object-fit: contain; }
+  .site img { object-fit: cover; }
 
-  /* Galleries: two columns, each photo at its natural shape */
-  .mosaic { display: block; columns: 2; column-gap: .75rem; }
-  .mosaic button { display: block; width: 100%; margin-bottom: .75rem; break-inside: avoid; }
-  .mosaic img { height: auto; }
+  /* Galleries: landscape photos full width, portrait photos in even pairs.
+     Keep an even number of portrait photos so the last row has no gap. */
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .mosaic button, .mosaic .tall { grid-column: auto; grid-row: auto; }
+  .mosaic .wide, .mosaic .big, .mosaic .phone-wide { grid-column: 1 / -1; grid-row: auto; }
+  .mosaic img { display: block; height: auto; aspect-ratio: 4 / 5; }
+  .mosaic .wide img, .mosaic .big img, .mosaic .phone-wide img { aspect-ratio: auto; }
 
   .lightbox { padding: 4.5rem .75rem 5.5rem; }
   .lightbox img { max-height: calc(100vh - 13rem); max-height: calc(100dvh - 13rem); }
