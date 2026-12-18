@@ -459,3 +459,35 @@ h1 em, h2 em, h3 em { font-style: italic; }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* ---------- Phones: show whole photos, at a comfortable size ----------
+   Desktop crops photos to fill their frames. On small screens that looks
+   zoomed in, so photos are shown uncropped with a capped height. */
+@media (max-width: 760px) {
+  .path__img, .card__img, .option__img, .feature-split__img, .intro-hero__img {
+    aspect-ratio: auto; min-height: 0; background: var(--linen);
+  }
+  .path__img img, .card__img img, .option__img img, .feature-split__img img,
+  .intro-hero__img img, .feature-tile img {
+    position: static; width: 100%; height: auto; max-height: 270px;
+    aspect-ratio: auto; object-fit: contain;
+  }
+  .feature-tile img { background: var(--linen); }
+  .photo-pair { align-items: center; }
+  .photo-pair img { aspect-ratio: auto; height: auto; }
+  .site button { background: var(--linen); }
+  .site img { object-fit: contain; }
+
+  /* Galleries: two columns, each photo at its natural shape */
+  .mosaic { display: block; columns: 2; column-gap: .75rem; }
+  .mosaic button { display: block; width: 100%; margin-bottom: .75rem; break-inside: avoid; }
+  .mosaic img { height: auto; }
+
+  .lightbox { padding: 4.5rem .75rem 5.5rem; }
+  .lightbox img { max-height: calc(100vh - 13rem); max-height: calc(100dvh - 13rem); }
+}
+
+/* Keep the tour section inside narrow screens (long email address) */
+@media (max-width: 860px) { .tour { grid-template-columns: minmax(0, 1fr); } }
+.contact-list a, .contact-list span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .contact-list li { gap: .4rem; } .contact-list b { min-width: 3.6rem; } .contact-list a { font-size: 1rem; } }
