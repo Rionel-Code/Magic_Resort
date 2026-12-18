@@ -340,6 +340,7 @@ h1 em, h2 em, h3 em { font-style: italic; }
 }
 .mosaic .tall { grid-row: span 2; }
 .mosaic .wide { grid-column: span 2; }
+.mosaic .big { grid-column: span 2; grid-row: span 2; }
 @media (max-width: 900px) { .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; } }
 
 /* ---------- Steps ---------- */
